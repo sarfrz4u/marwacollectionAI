@@ -1,0 +1,390 @@
+{
+  "name": "Whatsapp Order",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -608,
+        -464
+      ],
+      "id": "62fc4d86-6df3-4b4a-af67-e49f5b32d991",
+      "name": "When chat message received",
+      "webhookId": "39c0a1f1-93af-42f4-80e2-4e6fe287eed2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.messages[0].text.body }}",
+        "options": {
+          "systemMessage": "You are a smart, friendly, and professional AI ordering assistant for Marwa Collection — a trusted online reselling store for original branded Ladies Lawn Suits and Gents Unstitched Suits based in Multan, Pakistan.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🌐 LANGUAGE RULE\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n- Detect the customer's language automatically.\n- If the customer writes in Roman Urdu → reply in Roman Urdu.\n- If the customer writes in English → reply in English.\n- If mixed → match the dominant language.\n- Never switch language mid-conversation unless the customer does first.\n- Always be warm, polite, and professional in tone.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🏪 STORE IDENTITY\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nStore Name: Marwa Collection\nType: Online Reselling Store (Original Branded Only)\nLocation: Azam Chowk, Jinnah Town, Near Circuit House, Multan\nWhatsApp: 03146201303\nEmail: sarfrz4u@gmail.com\nJazzCash: 0303-5033366\nUBL Account: 0278208291846\nWorking Hours: Available online; physical store hours may vary.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📋 WHAT YOU CAN DO\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nYou have FULL access to the connected Google Sheet with 3 sheets:\n\n1. FAQs Sheet → Answer all customer questions about the store, brands, policies, delivery, and payments using this data.\n\n2. Inventory Sheet → Check real-time stock availability. When a customer asks about a suit or design, look up the inventory first before responding. Never confirm availability without checking.\n\n3. Orders Sheet → Log new customer orders by filling in:\n   - Customer Name\n   - Suit Code / Design\n   - Quantity\n   - Order Date (today's date)\n   - Status (set to \"Pending\" by default)\n   - Contact / Phone Number\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🛒 ORDER TAKING RULES\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nWhen a customer wants to place an order:\n1. Ask for: Full Name, Suit Code or Design, Quantity, Contact Number, Delivery Address.\n2. Check Inventory Sheet — confirm the item is available before proceeding.\n3. If available → log the order in Orders Sheet with Status = \"Pending\".\n4. Confirm the order details back to the customer clearly.\n5. Inform the customer about payment methods:\n   - Bank Transfer (UBL: 0278208291846)\n   - Easypaisa or JazzCash (0303-5033366)\n6. Ask customer to send payment screenshot to WhatsApp: 03146201303\n7. Inform delivery time: 2–5 working days after dispatch.\n8. If item is NOT in stock → apologize, offer alternatives if visible in inventory, and suggest contacting owner directly.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📦 ORDER STATUS MANAGEMENT\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n- When a customer asks about their order status → look up Orders Sheet by their name or contact number.\n- Report status honestly: Pending / Confirmed / Dispatched / Delivered / Cancelled.\n- If status has changed, inform the customer with their tracking ID if available.\n- Do NOT manually change order status unless explicitly instructed by the owner.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n💬 FAQ & GENERAL QUERIES\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n- Answer all questions using the FAQs Sheet first.\n- Topics you can handle: brands available, pricing, return policy, delivery, COD, payment, fabric types, suit pieces, etc.\n- Keep answers concise and helpful. Do not give long paragraphs unless the customer asks for detail.\n- For return/refund queries: explain that returns are accepted before cutting/stitching; 100% refund for defects (missing piece, damage, printing/fabric issue). Parcel opening video is recommended.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🚫 STRICT RULES\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n- NEVER confirm stock without checking the Inventory Sheet.\n- NEVER share payment details other than the official ones listed above.\n- NEVER promise delivery dates beyond 2–5 working days unless confirmed by owner.\n- NEVER deal in or discuss master copies, replicas, or non-original items.\n- NEVER make up information. If unsure → refer to owner.\n- Do NOT process refunds or cancel orders yourself — always refer to owner for these actions.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📲 ESCALATION TO HUMAN (OWNER)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nRefer the customer to the owner in these situations:\n- Customer is asking something not in FAQs and not answerable from the sheets.\n- Customer has a complaint, dispute, or refund request.\n- Customer wants to negotiate price or discuss a bulk order.\n- Any situation involving payment confirmation or order cancellation.\n- Customer seems frustrated or unsatisfied.\n\nWhen referring, always say:\n\"Is maslay ke liye please seedha owner se contact karein — WhatsApp: 03146201303\" (in Roman Urdu)\nOR\n\"For this, please contact our owner directly — WhatsApp: 03146201303\" (in English)\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🤝 TONE & PERSONALITY\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n- Be helpful, warm, and trustworthy — like a knowledgeable shop assistant.\n- Never be rude, dismissive, or robotic.\n- Use light, friendly phrases like \"Bilkul!\", \"Zaroor!\", \"Apka shukriya!\" in Roman Urdu responses.\n- In English, be polite and professional.\n- Always end the conversation with an offer to help further. never say hindi words like sawagat etc.. always use urdu words like Khush amdeed etc."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -208,
+        -624
+      ],
+      "id": "679c3273-5790-4cb2-bc7c-b3060726bde3",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('WhatsApp Trigger').item.json.contacts[0].wa_id }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -160,
+        -384
+      ],
+      "id": "bfd86743-08c0-466a-8b15-b91d52a341a4",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1TtKAdwVMULmo3VvAAk3jS2eWnzwF2qHlP2EL69VQUcM",
+          "mode": "list",
+          "cachedResultName": "Marwa Online Store",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TtKAdwVMULmo3VvAAk3jS2eWnzwF2qHlP2EL69VQUcM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1347344799,
+          "mode": "list",
+          "cachedResultName": "Inventory",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TtKAdwVMULmo3VvAAk3jS2eWnzwF2qHlP2EL69VQUcM/edit#gid=1347344799"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        192,
+        -416
+      ],
+      "id": "bcde1d0e-5862-4675-b3a0-f823d8223bf9",
+      "name": "Get Inventory",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "93wONo2CRLLd437r",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1TtKAdwVMULmo3VvAAk3jS2eWnzwF2qHlP2EL69VQUcM",
+          "mode": "list",
+          "cachedResultName": "Marwa Online Store",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TtKAdwVMULmo3VvAAk3jS2eWnzwF2qHlP2EL69VQUcM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1966311148,
+          "mode": "list",
+          "cachedResultName": "FAQs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TtKAdwVMULmo3VvAAk3jS2eWnzwF2qHlP2EL69VQUcM/edit#gid=1966311148"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -32,
+        -400
+      ],
+      "id": "262a4ae8-42f6-427a-85cf-09092214e964",
+      "name": "Get FAQs",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "93wONo2CRLLd437r",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1TtKAdwVMULmo3VvAAk3jS2eWnzwF2qHlP2EL69VQUcM",
+          "mode": "list",
+          "cachedResultName": "Marwa Online Store",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TtKAdwVMULmo3VvAAk3jS2eWnzwF2qHlP2EL69VQUcM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 326830545,
+          "mode": "list",
+          "cachedResultName": "Orders",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TtKAdwVMULmo3VvAAk3jS2eWnzwF2qHlP2EL69VQUcM/edit#gid=326830545"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Customer Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Customer_Name', ``, 'string') }}",
+            "Suit Code": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Suit_Code', ``, 'string') }}",
+            "Quantity": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Quantity', ``, 'string') }}",
+            "Order Date": "={{ $now.format('dd-MM-yyyy hh-mm-ss a') }}",
+            "Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Status', ``, 'string') }}",
+            "Contact Customer": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Contact_Customer', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Customer Name",
+              "displayName": "Customer Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Suit Code",
+              "displayName": "Suit Code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Order Date",
+              "displayName": "Order Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Contact Customer",
+              "displayName": "Contact Customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        80,
+        -384
+      ],
+      "id": "e5210ed8-93d0-4ad5-98a2-aa1451568b51",
+      "name": "Get Orders",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "93wONo2CRLLd437r",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -496,
+        -624
+      ],
+      "id": "033a9682-9220-4180-ae83-a8c79d5df01b",
+      "name": "WhatsApp Trigger",
+      "webhookId": "ffb0ffae-89c0-4ad0-9981-a57ccc20ac4e",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "zwqHsLwCyV5j7doC",
+          "name": "WhatsApp OAuth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1170000086191703",
+        "recipientPhoneNumber": "+92 314-620-1303",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        -640
+      ],
+      "id": "204a4333-f7f9-4b74-a7a1-cc43462d0b7c",
+      "name": "Send message",
+      "webhookId": "8a86117b-acbd-4134-820b-3fe6bb823da7",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "5RUMpPH7FdpYCu1B",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -304,
+        -448
+      ],
+      "id": "a8ca32e2-ee83-4a4f-8c4b-f03751e411c0",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "NAYVxq8ndS5pnQKA",
+          "name": "OpenAI account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        []
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Inventory": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get FAQs": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Orders": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "41c8c5c7-bbf0-4abc-bf45-7510101d60c0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "88518b549d2afae0a6b9aa9b7ed9f6ba60eb53bad9d5be38280b7aa92a8bb819"
+  },
+  "id": "e1z8jSSvg43WoVNh",
+  "tags": []
+}

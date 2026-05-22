@@ -1,0 +1,227 @@
+{
+  "name": "unpaid and over due customers email",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        -96
+      ],
+      "id": "702e5079-cd47-45e1-a699-f6b57050613c",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1KjCmD2K276UkW_aOYTAST8_A4TtrbRIflL74A5RRjsk",
+          "mode": "list",
+          "cachedResultName": "Invoices",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KjCmD2K276UkW_aOYTAST8_A4TtrbRIflL74A5RRjsk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KjCmD2K276UkW_aOYTAST8_A4TtrbRIflL74A5RRjsk/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -128,
+        -96
+      ],
+      "id": "a62af69b-4f48-4f94-a4f2-16b082052ebd",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "93wONo2CRLLd437r",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "666014e3-e17d-4469-b7d7-82530182cc4c",
+              "leftValue": "={{ $json.Status }}",
+              "rightValue": "paid",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        16,
+        -96
+      ],
+      "id": "63de0784-f1bc-4e14-b052-bb588f00085c",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "8f1d4ff4-c0a1-4bdf-b77e-aa0987a149e3",
+              "leftValue": "={{ $json.Status }}",
+              "rightValue": "Pending",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        -96
+      ],
+      "id": "cb8af765-5750-49ee-8444-2a5f9f479f7c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Gmail }} ",
+        "subject": "Your payment is due",
+        "message": "=Hi  {{ $json['Customer Name'] }} Your billis due regarding your product namely {{ $json['Suit Code'] }}, quantity {{ $json.Quantity }}, for which you gave order on {{ $json['Order Date'] }}, so please confirm your payment to deleiver your parcel on time.. Thanks : Marwa Collection",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        -160
+      ],
+      "id": "7f06684c-e0ee-4d59-ae5b-014128d31478",
+      "name": "Send a message",
+      "webhookId": "dcb4a245-2f62-4efc-8296-a55566774ca4",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gh3LVFYRdfGESo7H",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Gmail }}",
+        "subject": "=Important",
+        "message": "=Hi  {{ $json['Customer Name'] }}, this is to infor you that you payment is overdue .. kindly pay your bill of your product you ordered namely {{ $json['Suit Code'] }}, quantity {{ $json.Quantity }}, on urgent basis to safely access of our subscription.. Thanks\nRegard\nMarwa Collection team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        368,
+        16
+      ],
+      "id": "eec6d554-8789-4d38-8515-3114b8b82972",
+      "name": "Send a message1",
+      "webhookId": "88e6e2a8-25e2-4d10-b927-33d46279ddd7",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gh3LVFYRdfGESo7H",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "45f2381d-5880-46d8-81a0-c2e8474c3eba",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "88518b549d2afae0a6b9aa9b7ed9f6ba60eb53bad9d5be38280b7aa92a8bb819"
+  },
+  "id": "4zQgf1TNQLvSWJhy",
+  "tags": []
+}
